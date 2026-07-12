@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPay Style Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>📊 UPI Expense Tracker</h1>
+            <p>Systematic Monthly Kharcha Wallet</p>
+        </header>
+
+        <!-- 1. DASHBOARD METRICS -->
+        <div class="dashboard">
+            <div class="card income-card">
+                <h3>Total Income</h3>
+                <p id="total-income">₹0.00</p>
+            </div>
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <p id="total-expense">₹0.00</p>
+            </div>
+            <div class="card balance-card">
+                <h3>Available Balance</h3>
+                <p id="net-balance">₹0.00</p>
+            </div>
+        </div>
+
+        <!-- 2. TRANSACTION ENTRY FORM -->
+                 <!-- यहाँ ऊपर आपका डैशबोर्ड ख़त्म हो रहा है -->
+        </div>
+
+        <!-- 🚀 STEP A का कोड यहाँ पर पेस्ट करें (FORM SECTION के ठीक ऊपर) -->
+        <div class="form-section" style="background: #e8f0fe;">
+            <h2>⚡ ऑटोमैटिक GPay/Bank SMS एंट्री</h2>
+            <textarea id="sms-input" rows="3" placeholder="बैंक से आया हुआ SMS यहाँ पेस्ट करें... (जैसे: Debited INR 50 at Amazon...)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #1a73e8;"></textarea>
+            <button id="parse-sms-btn" style="background: #2e7d32; margin-top: 10px;">SMS से डेटा निकालें</button>
+        </div>
+
+        <!-- 2. TRANSACTION ENTRY FORM (यह आपका पुराना फॉर्म है, इसे ऐसे ही रहने दें) -->
+        <div class="form-section">
+            <h2>+ Log New UPI/Cash Entry</h2>
+            <form id="tx-form">
+
+        <div class="form-section">
+            <h2>+ Log New UPI/Cash Entry</h2>
+            <form id="tx-form">
+                <div class="input-group">
+                    <input type="number" id="amount" placeholder="Amount (₹)" required>
+                    <input type="text" id="description" placeholder="Where? (e.g., Chai, Rent, Salary)" required>
+                </div>
+
+                <div class="input-group">
+                    <select id="payment-mode">
+                        <option value="Google Pay">Google Pay</option>
+                        <option value="PhonePe">PhonePe</option>
+                        <option value="Paytm">Paytm</option>
+                        <option value="Cash">Cash</option>
+                    </select>
+
+                    <select id="tx-type">
+                        <option value="expense">Expense (Kharcha)</option>
+                        <option value="income">Income (Kamai)</option>
+                    </select>
+                </div>
+
+                <button type="submit">Add To Passbook</button>
+            </form>
+        </div>
+
+        <!-- 3. DIGITAL PASSBOOK STATEMENT -->
+        <div class="history-section">
+            <h2>📑 Digital Passbook Statement</h2>
+            <div class="table-wrapper">
+                <table id="passbook-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Mode</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-rows">
+                        <!-- Dynamic list items will show up here via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
